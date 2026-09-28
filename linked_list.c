@@ -43,6 +43,7 @@ int Delete_LL(LLNode** head, int id){
        prev=cur;
        cur=cur->next;
     }
+    return -1;
 
 }
 
