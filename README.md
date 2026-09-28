@@ -1,37 +1,37 @@
-# Student Record System - C
-> by vigilanttea 
+# Student Record System in C
+> by vigilanttea.
 
-Dual data-structure implementation for student records. Same data lives in both a Linked List and a BST.
+Implements the same Student record in two data structures to compare complexity:
+Linked List (O(n)) vs AVL-balanced BST (O(log n))
 
-Stack: C, malloc/free, pointers, modular headers
+AVL is implemented inside the BST module, not as a separate module.
 
 Structure:
-students.h -> Student struct
-linked_list.h -> LLNode
-bst.h -> BSTNode
-linked_list.c -> Add_LL, Delete_LL, Search_LL, Display_LL, Update_LL, Free_LL
-bst.c -> Insert_BST, Delete_BST, Search_BST, Display_BST, Update_BST, Find_Min, Free_BST
-main.c -> Create_student, Print_Menu, Actions
+students.h       -> Student { int id; char name[MAX_NAME]; float gpa; int level; }
+linked_list.h/.c -> LLNode { Student data; LLNode* next; }
+bst.h/.c         -> BSTNode { Student data; int height; BSTNode *left, *right; }
+                   Includes AVL: Get_Height, Get_Balance, Max, Left_Rotate, Right_Rotate
+main.c           -> Create_student, menu, Count
 
-How to Run:
-gcc main.c linked_list.c bst.c -o students_db -Wall
+Features:
+- Add / Search / Display / Delete / Update - works on both LL and BST
+- AVL self-balancing: LL, RR, LR, RL handled inside Insert_BST and Delete_BST
+- Modular headers, malloc/free, Free_LL / Free_BST, -Wall clean
+
+Build & Run:
+gcc main.c linked_list.c bst.c -o students_db -Wall -Wextra
 ./students_db
 
 Menu:
-1. Add new student
-2. Search student
-3. Display all students
-4. Delete student
-5. Update Record
+1. Add Student
+2. Search by ID
+3. Display All (Inorder for BST = sorted)
+4. Delete by ID
+5. Update GPA/Name/Level
 6. Exit
 
-Features:
-- Add to both LL & BST
-- Search by ID O(log n) BST
-- Display inorder BST + LL
-- Delete handles 3 BST cases
-- Update GPA/level/name
-- Free_BST & Free_LL no leaks
+v2 Notes:
+- AVL logic lives in bst.h/.c
 
-Author: vigilanttea - Learning DSA in C for Embedded
-MIT
+Author: vigilanttea
+License: MIT
