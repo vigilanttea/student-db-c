@@ -15,7 +15,7 @@ LLNode* Search_LL(LLNode* head,int id);
 
 void Display_LL(LLNode* head);
 
-void Update_LL(LLNode* Stud, char name[MAX_NAME], float gpa, int level);
+int Update_LL(LLNode* head, int id, char name[MAX_NAME], float gpa, int level);
 
 int Count_Students(LLNode* head);
 

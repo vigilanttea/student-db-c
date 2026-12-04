@@ -150,7 +150,7 @@ void Right_Rotate(BSTNode** node){
     x->right=*node;
     (*node)->left=temp;
 
-    (*node)->height=1+Max(Get_Height((*node)->left),Get_Height((*node)->right));
+    (*node)->height=1+1+Max(Get_Height((*node)->left),Get_Height((*node)->right));
     x->height=1+Max(Get_Height(x->left),Get_Height(x->right));
     
     *node=x;

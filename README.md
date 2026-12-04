@@ -1,37 +1,78 @@
-# Student Record System in C
-> by vigilanttea.
+# Student Database
 
-Implements the same Student record in two data structures to compare complexity:
-Linked List (O(n)) vs AVL-balanced BST (O(log n))
+A console-based student record management system written in C. The project stores records in an AVL self-balancing binary search tree and a singly linked list, keeping both structures synchronized.
 
-AVL is implemented inside the BST module, not as a separate module.
+## Features
 
-Structure:
-students.h       -> Student { int id; char name[MAX_NAME]; float gpa; int level; }
-linked_list.h/.c -> LLNode { Student data; LLNode* next; }
-bst.h/.c         -> BSTNode { Student data; int height; BSTNode *left, *right; }
-                   Includes AVL: Get_Height, Get_Balance, Max, Left_Rotate, Right_Rotate
-main.c           -> Create_student, menu, Count
+- **Add new students** using ID, GPA, level, and name.
+- **Prevent duplicate IDs** by checking the BST before insertion.
+- **Search students** by ID through the linked list.
+- **Display all records** through both the BST (sorted in ascending ID order) and linked list.
+- **Delete students** from both the BST and linked list.
+- **Update records** by changing a student's GPA, level, and name in both structures.
+- **AVL balancing** for BST insertion and deletion.
+- **Save records** to `records.txt`.
+- **Load records** from `records.txt` and reconstruct both data structures.
+- **Menu-driven interface** for continuous interaction.
+- **Automatic memory cleanup** when the program exits.
 
-Features:
-- Add / Search / Display / Delete / Update - works on both LL and BST
-- AVL self-balancing: LL, RR, LR, RL handled inside Insert_BST and Delete_BST
-- Modular headers, malloc/free, Free_LL / Free_BST, -Wall clean
+## Student Information
 
-Build & Run:
-gcc main.c linked_list.c bst.c -o students_db -Wall -Wextra
-./students_db
+Each student record contains:
 
-Menu:
-1. Add Student
-2. Search by ID
-3. Display All (Inorder for BST = sorted)
-4. Delete by ID
-5. Update GPA/Name/Level
-6. Exit
+- ID
+- Name
+- GPA
+- Level
 
-v2 Notes:
-- AVL logic lives in bst.h/.c
+## Project Files
 
-Author: vigilanttea
-License: MIT
+| File | Purpose |
+|---|---|
+| `main.c` | Menu interface and application operations |
+| `students.h` | Student data structure |
+| `linked_list.c` / `linked_list.h` | Linked-list operations |
+| `bst.c` / `bst.h` | AVL tree operations |
+| `files.c` / `files.h` | File save and load operations |
+| `records.txt` | Stored student records |
+
+## Build and Run
+
+From the project directory, compile all source files:
+
+```bash
+gcc -Wall -Wextra -g main.c linked_list.c bst.c files.c -o studentsdb
+```
+
+Run the program:
+
+```bash
+./studentsdb
+```
+
+## Menu
+
+1. Add a new student
+2. Search for a student by ID
+3. Display all students
+4. Delete a student
+5. Update a student record
+6. Save records to file
+7. Load records from file
+8. Exit
+
+## Record File Format
+
+Records are stored in `records.txt` using the following format:
+
+```text
+ID:GPA:LEVEL:NAME
+```
+
+Example:
+
+```text
+101:3.75:2:Ahmed
+```
+
+by vigilanttea. Thanks for testing

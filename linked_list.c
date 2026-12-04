@@ -77,11 +77,14 @@ int count(LLNode* head){
     return count;
 }
 
-void Update_LL(LLNode* Stud, char name[MAX_NAME], float gpa, int level){ 
+int Update_LL(LLNode* head, int id, char name[MAX_NAME], float gpa, int level){
+    LLNode* Stud=Search_LL(head,id);
+    if(Stud==NULL) return -1;
+
     Stud->data.gpa=gpa;
     Stud->data.level=level;
     strcpy(Stud->data.name,name);
-    return;
+    return 0;
 }
 
 
